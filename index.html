@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CraftBridge — Craftsmen • Workmen • Clients | Africa</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body>
+<header><div class="wrap"><h1>🛠️ CraftBridge</h1><p>Bridge between craftsmen / workmen & clients — Universal for Africa</p>
+<div class="row">
+<label>🌍 Country <select id="country"></select></label>
+<label>State / Region <select id="state"></select></label>
+<label>City <input id="city" placeholder="e.g. Port Harcourt"></label>
+<button onclick="applyRegion()">Apply Region</button>
+</div>
+<div id="authBar" class="row"></div>
+</div></header>
+
+<main class="wrap">
+<div class="tabs">
+<button onclick="showTab('directory')">Verified Workmen</button>
+<button onclick="showTab('postjob')">Post a Job (Client)</button>
+<button onclick="showTab('register')">Register as Workman</button>
+<button onclick="showTab('admin')">Admin Dashboard</button>
+<button onclick="showTab('how')">How It Works</button>
+</div>
+
+<section id="tab-directory">
+<h2>Verified Workmen <span id="regionLabel"></span></h2>
+<div class="row"><input id="searchTrade" placeholder="Search trade e.g. Plumbing"><button onclick="loadDirectory()">Search</button></div>
+<div id="directory" class="grid"></div><p id="dirMsg"></p>
+</section>
+
+<section id="tab-postjob" class="hidden">
+<h2>Post a Job (Client must be logged in)</h2>
+<input id="jobCategory" placeholder="Category e.g. Plumbing">
+<textarea id="jobDesc" placeholder="Describe the job"></textarea>
+<input id="jobLocation" placeholder="Area / Address">
+<input id="jobBudget" type="number" placeholder="Budget">
+<label><input type="checkbox" id="agreeSafe"> I agree to treat workman respectfully, provide safe conditions, pay agreed amount.</label>
+<button onclick="postJob()">Post Job</button><p id="jobMsg"></p>
+<div id="myJobs"></div>
+</section>
+
+<section id="tab-register" class="hidden">
+<h2>Register as Workman</h2>
+<p>Login first, then complete profile. Referee + ID are admin-only — never shown publicly.</p>
+<input id="wName" placeholder="Full name"><input id="wPhone" placeholder="Phone / WhatsApp">
+<input id="wAddress" placeholder="Address"><input id="wSpec" placeholder="Specialization e.g. Plumbing">
+<textarea id="wDesc" placeholder="Description of specialization"></textarea>
+<input id="wExp" type="number" placeholder="Years of experience">
+<input id="wRefName" placeholder="Referee full name"><input id="wRefRel" placeholder="Referee relationship">
+<input id="wRefPhone" placeholder="Referee phone"><input id="wRefAddr" placeholder="Referee address">
+<select id="wIdType"><option>National ID</option><option>Driver's License</option><option>Voter's Card</option><option>Passport</option></select>
+<input id="wIdNum" placeholder="ID number"><input id="wWhatsapp" placeholder="WhatsApp for ID check">
+<button onclick="registerWorkman()">Submit for Verification (Pending)</button><p id="regMsg"></p>
+<p><b>Uploads:</b> On Netlify + Supabase, ID photo goes to private bucket <code>id-documents</code>, profile photo to <code>workman-photos</code>. See README.</p>
+</section>
+
+<section id="tab-admin" class="hidden">
+<h2>Admin Dashboard (Admin only)</h2>
+<p id="adminMsg"></p>
+<h3>Pending Workmen</h3><div id="pending"></div>
+<h3>Flagged Jobs / Safety</h3><div id="flags"></div>
+<h3>All Jobs</h3><div id="allJobs"></div>
+</section>
+
+<section id="tab-how" class="hidden">
+<h2>How It Works</h2>
+<ol><li>Workman registers with referee + ID → Pending</li><li>Admin calls referee, sights ID → Approve / Reject with reason</li><li>Verified workman appears in public directory</li><li>Client posts job → Workman accepts → Completes → Review</li><li>Workman can Report Client → Admin can Flag / Warn / Block client</li></ol>
+<p><b>Privacy:</b> Public directory uses <code>workmen_public</code> view only. Referee phone + ID number = admin only.</p>
+</section>
+</main>
+
+<!-- Auth Modal simple -->
+<div class="card wrap" style="margin-top:16px"><h3>Login / Sign Up</h3>
+<input id="authEmail" placeholder="Email"><input id="authPass" type="password" placeholder="Password">
+<select id="authRole"><option value="workman">Workman</option><option value="client">Client</option><option value="admin">Admin</option></select>
+<button onclick="signUp()">Sign Up</button><button onclick="signIn()">Login</button><button onclick="signOut()">Logout</button>
+<p id="authMsg"></p><p>Demo admin: admin@craftbridge.ng — use your real Supabase password, change it before launch. Never use admin123 in production.</p>
+</div>
+
+<script src="assets/js/regions.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js"></script>
+</body></html>
